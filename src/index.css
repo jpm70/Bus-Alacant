@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-brand: #b3122b;
+  --color-brand-dark: #8f0d21;
+  --color-paper: #f6f5f3;
+  --color-ink: #1c1917;
+  --color-night: #141211;
+  --color-coal: #211e1c;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  html.dark {
+    background: var(--color-night);
+    color: #f5f3f0;
+    color-scheme: dark;
+  }
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  button, a { touch-action: manipulation; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  .dark :focus-visible { outline-color: #93c5fd; }
+  /* Por debajo de 16 px, iPhone amplía la página al tocar un campo. */
+  input { font-size: 16px; }
+  input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; min-width: 0; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-white ring-1 ring-stone-200 dark:bg-coal dark:ring-white/10; }
+  .muted { @apply text-stone-600 dark:text-stone-400; }
+  .btn-primary, .btn-soft { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-semibold; }
+  .btn-primary { @apply bg-brand text-white active:bg-brand-dark; }
+  .btn-soft { @apply bg-stone-200/70 text-ink active:bg-stone-300 dark:bg-white/10 dark:text-white dark:active:bg-white/20; }
+  .field { @apply min-h-12 w-full rounded-xl bg-white px-3 ring-1 ring-stone-300 dark:bg-coal dark:ring-white/20; }
+  .chip { @apply inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-semibold ring-1 ring-stone-300 dark:ring-white/20; }
+  .chip-on { @apply bg-ink text-white ring-ink dark:bg-white dark:text-ink dark:ring-white; }
+  .section-title { @apply px-1 text-base font-bold; }
+  .x-safe {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
